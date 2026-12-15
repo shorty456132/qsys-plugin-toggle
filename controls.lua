@@ -58,3 +58,12 @@ table.insert(ctrls, {
   UserPin = true,
   PinStyle = "Input",
 })
+
+table.insert(ctrls, {
+  Name = "Refresh",
+  Count = 1,
+  ControlType = "Button",
+  ButtonType = "Trigger",
+  UserPin = true,
+  PinStyle = "Input",
+})

@@ -2,7 +2,7 @@
 title: "Contract change: add Refresh button and pin"
 labels: [ready-for-agent, mm::toggle-add-refresh]
 blocked_by: []
-status: open
+status: done
 blocked_reason:
 ---
 ## What to build
@@ -19,11 +19,11 @@ No other entry is added, changed or removed.
 
 ## Acceptance criteria
 Checked during the build:
-- [ ] The plugin compiles to `Toggle.qplug`, and the standard plugin check shows no new failure. (prd 7)
-- [ ] The standard plugin check lists `Refresh` among the controls and finds its layout entry. (prd 7)
-- [ ] From reading the code: Refresh writes only the toggle image, and not the toggle state, `ToggleIsOn`, `ToggleIsOff` or the color fields. (prd 3)
-- [ ] From reading the code: every Refresh produces a different image string, including two in a row. (prd 4)
-- [ ] The diff shows no change to existing controls, their layout or their behaviour. (prd 5, 6)
+- [x] The plugin compiles to `Toggle.qplug`, and the standard plugin check shows no new failure. (prd 7)
+- [x] The standard plugin check lists `Refresh` among the controls and finds its layout entry. (prd 7)
+- [x] From reading the code: Refresh writes only the toggle image, and not the toggle state, `ToggleIsOn`, `ToggleIsOff` or the color fields. (prd 3)
+- [x] From reading the code: every Refresh produces a different image string, including two in a row. (prd 4)
+- [x] The diff shows no change to existing controls, their layout or their behaviour. (prd 5, 6)
 
 Checked by the user on real hardware after the release ticket. These don't block this ticket:
 - prd 1 to 6

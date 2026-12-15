@@ -15,6 +15,12 @@ builds an SVG for a slider like toggle.
 - The toggled outputs are available to show the state of the toggle. 
     -these outputs can be exposed from the Control Pins properties to trigger other components in the design
 
+## Refreshing the image
+- The `Refresh` button redraws the toggle in its current state. It does not change the state, the toggled outputs or the colors
+- Use it when a touch panel connects to the core and the toggle image is missing
+  - `Refresh` has an input pin that can be exposed from the Control Pins properties. Trigger it from the design shortly after the touch panel's status changes to OK
+  - The `Touchscreen Status` pin has a value of 0 when it is OK, so use a script to watch for the change to OK instead of wiring the pin straight to `Refresh`
+
 ## TODO: 
 - extend the toggle out horizontally and add text on either side
   - make the text optional to show or hide

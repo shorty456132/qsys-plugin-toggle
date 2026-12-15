@@ -107,6 +107,15 @@ layout["ToggleIsOn"] = {
   Legend = "On",
 }
 
+layout["Refresh"] = {
+  PrettyName = "Refresh",
+  Style = "Button",
+  ButtonStyle = "Trigger",
+  Position = {25, 390},
+  Size = {160, 40},
+  Legend = "Refresh",
+}
+
 else
   -- TBD
 end
