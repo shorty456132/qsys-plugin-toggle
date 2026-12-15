@@ -5,8 +5,8 @@
 -- Information block for the plugin
 PluginInfo = {
   Name = "Toggle",
-  Version = "1.3.0",
-  BuildVersion = "1.3.0.2",
+  Version = "1.3.1",
+  BuildVersion = "1.3.1.0",
   Id = "ca89da4b-a0ee-4ee6-898f-14c001f5aa60",
   Author = "Andrew Laiacano",
   Description = "SVG Toggle", 
@@ -156,6 +156,15 @@ function GetControls(props)
     UserPin = true,
     PinStyle = "Input",
   })
+
+  table.insert(ctrls, {
+    Name = "Refresh",
+    Count = 1,
+    ControlType = "Button",
+    ButtonType = "Trigger",
+    UserPin = true,
+    PinStyle = "Input",
+  })
   return ctrls
 end
 
@@ -272,6 +281,15 @@ function GetControlLayout(props)
     Legend = "On",
   }
 
+  layout["Refresh"] = {
+    PrettyName = "Refresh",
+    Style = "Button",
+    ButtonStyle = "Trigger",
+    Position = {25, 390},
+    Size = {160, 40},
+    Legend = "Refresh",
+  }
+
   else
     -- TBD
   end
@@ -286,6 +304,9 @@ if Controls then
   ColorTheme = Properties["ColorTheme"].Value
 
   local toggleState = Controls["ToggleButton"].Boolean
+
+  -- Number of refreshes since the script started. Makes each refreshed image unique
+  RefreshCount = 0
 
 
   function UpdateColors()
@@ -380,16 +401,20 @@ if Controls then
     return svgString
   end
 
-  -- Function to update the toggle button state
-  function UpdateToggleButton(state)
-    toggleState = state
-    local svgString = DrawToggleButton()
-
-    -- Update the SVG on the toggle button control
+  -- Function to put an SVG image on the toggle button control
+  function SetToggleImage(svgString)
     Controls.ToggleButton.Legend = RapidJson.encode({
       DrawChrome = false, -- Draw the button face and edges
       IconData = Crypto.Base64Encode(svgString),
     })
+  end
+
+  -- Function to update the toggle button state
+  function UpdateToggleButton(state)
+    toggleState = state
+
+    -- Update the SVG on the toggle button control
+    SetToggleImage(DrawToggleButton())
   
     -- set descreet outputs
     if toggleState == true then 
@@ -399,6 +424,18 @@ if Controls then
       Controls.ToggleIsOn.Boolean = false
       Controls.ToggleIsOff.Boolean = true
     end
+  end
+
+  --[[Summary:
+      Redraws the toggle image in its current state, without writing to the
+      toggle state, the on/off outputs or the color fields.
+      Workaround for touch panels that don't draw the SVG when they connect.
+      The SVG comment is never visible. It makes every image different, so Q-SYS
+      sees a change and sends it to the panel.
+  ]]
+  function RefreshToggleButton()
+    RefreshCount = RefreshCount + 1
+    SetToggleImage(DrawToggleButton() .. "<!-- refresh " .. tostring(RefreshCount) .. " -->")
   end
 
 
@@ -421,6 +458,8 @@ if Controls then
     Controls.ToggleButton.Boolean = false
     UpdateToggleButton(false)
   end
+
+  Controls.Refresh.EventHandler = RefreshToggleButton
 
   Controls.OnColor.EventHandler = UpdateColors
   Controls.OffColor.EventHandler = UpdateColors

@@ -2,7 +2,7 @@
 title: "Release: version bump & final build"
 labels: [ready-for-agent, mm::toggle-add-refresh]
 blocked_by: [01]
-status: open
+status: done
 blocked_reason:
 ---
 ## What to build
@@ -14,11 +14,11 @@ Ask the user which part of the version to raise. Recommend Minor (1.3.0 to 1.4.0
 None. This ticket changes no controls, pins or properties.
 
 ## Acceptance criteria
-- [ ] The user chose the version bump.
-- [ ] `Version` and `BuildVersion` are raised together. `Author` and `Id` are unchanged.
-- [ ] The README version list has an entry for the new version that describes `Refresh`.
-- [ ] The final `Toggle.qplug` is built with the new version, and the standard plugin check shows no new failure.
-- [ ] The user has the new version number, the plugin file path and the hardware checks to do (prd 1 to 6) before merging into `main`.
+- [x] The user chose the version bump.
+- [x] `Version` and `BuildVersion` are raised together. `Author` and `Id` are unchanged.
+- [x] The README version list has an entry for the new version that describes `Refresh`.
+- [x] The final `Toggle.qplug` is built with the new version, and the standard plugin check shows no new failure.
+- [x] The user has the new version number, the plugin file path and the hardware checks to do (prd 1 to 6) before merging into `main`.
 
 ## Verification
 - Follow the guide's `## Release` section, which applies the `## Per-ticket check` rules to the final build. The only accepted failure is `module 'rapidjson' not found`, as in the baseline.

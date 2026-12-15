@@ -3,7 +3,7 @@ Platform: qsys
 Mode: revise
 Kind: logic only
 Plugin dir: ./
-Status: confirmed
+Status: built
 
 Goal: add a Refresh button with an input pin that redraws the toggle image in its
 current state, as a workaround for SVGs not drawing on buttons when a TSC connects.
