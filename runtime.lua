@@ -98,16 +98,20 @@ function DrawToggleButton()
   return svgString
 end
 
--- Function to update the toggle button state
-function UpdateToggleButton(state)
-  toggleState = state
-  local svgString = DrawToggleButton()
-
-  -- Update the SVG on the toggle button control
+-- Function to put an SVG image on the toggle button control
+function SetToggleImage(svgString)
   Controls.ToggleButton.Legend = RapidJson.encode({
     DrawChrome = false, -- Draw the button face and edges
     IconData = Crypto.Base64Encode(svgString),
   })
+end
+
+-- Function to update the toggle button state
+function UpdateToggleButton(state)
+  toggleState = state
+
+  -- Update the SVG on the toggle button control
+  SetToggleImage(DrawToggleButton())
   
   -- set descreet outputs
   if toggleState == true then 
@@ -117,6 +121,15 @@ function UpdateToggleButton(state)
     Controls.ToggleIsOn.Boolean = false
     Controls.ToggleIsOff.Boolean = true
   end
+end
+
+--[[Summary:
+    Redraws the toggle image in its current state, without writing to the
+    toggle state, the on/off outputs or the color fields.
+    Workaround for touch panels that don't draw the SVG when they connect.
+]]
+function RefreshToggleButton()
+  SetToggleImage(DrawToggleButton())
 end
 
 
@@ -139,6 +152,8 @@ Controls.SetOff.EventHandler = function()
   Controls.ToggleButton.Boolean = false
   UpdateToggleButton(false)
 end
+
+Controls.Refresh.EventHandler = RefreshToggleButton
 
 Controls.OnColor.EventHandler = UpdateColors
 Controls.OffColor.EventHandler = UpdateColors
