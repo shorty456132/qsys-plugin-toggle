@@ -5,9 +5,6 @@ ColorTheme = Properties["ColorTheme"].Value
 
 local toggleState = Controls["ToggleButton"].Boolean
 
--- Number of refreshes since the script started. Makes each refreshed image unique
-RefreshCount = 0
-
 
 function UpdateColors()
   if Controls.OnColor.String ~= "" and Controls.OffColor.String ~= "" then
@@ -130,12 +127,9 @@ end
     Redraws the toggle image in its current state, without writing to the
     toggle state, the on/off outputs or the color fields.
     Workaround for touch panels that don't draw the SVG when they connect.
-    The SVG comment is never visible. It makes every image different, so Q-SYS
-    sees a change and sends it to the panel.
 ]]
 function RefreshToggleButton()
-  RefreshCount = RefreshCount + 1
-  SetToggleImage(DrawToggleButton() .. "<!-- refresh " .. tostring(RefreshCount) .. " -->")
+  SetToggleImage(DrawToggleButton())
 end
 
 

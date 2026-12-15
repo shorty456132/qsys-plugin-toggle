@@ -45,7 +45,7 @@ No property changes.
 
 **Refresh (new)**
 - Pressing the button or triggering its pin redraws the toggle image in its current state.
-- Each Refresh sends an image that differs invisibly from the last one, so Q-SYS sees a change and sends it to the panel. This applies to repeated refreshes too.
+- It's a plain redraw: the image is identical to the one already on the button.
 - The image isn't cleared first.
 - It doesn't write to the toggle state, `ToggleIsOn`, `ToggleIsOff`, `OnColor` or `OffColor`.
 - It uses the colors the plugin currently holds, so a color edited since the last toggle shows on Refresh.
@@ -66,7 +66,6 @@ One page, `Control`. `Refresh` goes at the bottom, under the Off/On indicators, 
 
 - Refresh reuses the existing drawing code, so a refreshed image looks the same as a normal one.
 - The redraw is kept separate from updating the outputs, so Refresh doesn't write to them.
-- The invisible difference is part of the image data and is never visible to the user.
 - The plugin doesn't monitor the touch panel.
 
 ## Decision log
@@ -85,6 +84,7 @@ One page, `Control`. `Refresh` goes at the bottom, under the Off/On indicators, 
 | Monitoring | A script in the user's design triggers Refresh about 2 s after Panel OK | accepted recommendation | — |
 | Target branch | `main` | accepted recommendation | — |
 | Automated tests | None; no test scripts are added | user override: will test manually | — |
+| Forcing the redraw (replaces the earlier choice) | Plain redraw, with nothing added to the image. Go back to the invisible difference if this doesn't restore the image on a panel. | user override: keep it simple, revert if it doesn't work | — |
 | Manual checks | Done by the user on real hardware | user override: will test on actual hardware | — |
 
 ## Testing decisions
@@ -120,5 +120,5 @@ One page, `Control`. `Refresh` goes at the bottom, under the Off/On indicators, 
 
 ## Further notes
 
-- The Q-SYS help doesn't say whether an identical image is sent again, or what makes a trigger button's input pin fire. Because OK is 0, wiring the status pin straight to `Refresh` may not work, so the monitoring script is the agreed approach.
+- The Q-SYS help doesn't say whether an identical image is sent to the panel again, so criterion 1 also tests the plain redraw. It also doesn't say what makes a trigger button's input pin fire. Because OK is 0, wiring the status pin straight to `Refresh` may not work, so the monitoring script is the agreed approach.
 - The 2-second delay is a starting point to adjust on site.

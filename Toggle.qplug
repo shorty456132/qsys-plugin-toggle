@@ -6,7 +6,7 @@
 PluginInfo = {
   Name = "Toggle",
   Version = "1.3.1",
-  BuildVersion = "1.3.1.0",
+  BuildVersion = "1.3.1.1",
   Id = "ca89da4b-a0ee-4ee6-898f-14c001f5aa60",
   Author = "Andrew Laiacano",
   Description = "SVG Toggle", 
@@ -305,9 +305,6 @@ if Controls then
 
   local toggleState = Controls["ToggleButton"].Boolean
 
-  -- Number of refreshes since the script started. Makes each refreshed image unique
-  RefreshCount = 0
-
 
   function UpdateColors()
     if Controls.OnColor.String ~= "" and Controls.OffColor.String ~= "" then
@@ -430,12 +427,9 @@ if Controls then
       Redraws the toggle image in its current state, without writing to the
       toggle state, the on/off outputs or the color fields.
       Workaround for touch panels that don't draw the SVG when they connect.
-      The SVG comment is never visible. It makes every image different, so Q-SYS
-      sees a change and sends it to the panel.
   ]]
   function RefreshToggleButton()
-    RefreshCount = RefreshCount + 1
-    SetToggleImage(DrawToggleButton() .. "<!-- refresh " .. tostring(RefreshCount) .. " -->")
+    SetToggleImage(DrawToggleButton())
   end
 
 
