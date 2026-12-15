@@ -26,6 +26,8 @@ current state, as a workaround for SVGs not drawing on buttons when a TSC connec
 - D14 A script in the user's design watches the panel status and triggers Refresh about 2 s after it changes to OK (delay tuned on site); that script is not part of the plugin — accepted recommendation (Q7)
 - D15 A toggle press brings the missing image back on an affected panel — fact: user (Q8)
 - D16 Each refresh adds a small invisible difference to the image (such as a hidden counter) so the Legend changes and is sent; the image is not cleared first — accepted recommendation (Q8)
+- D17 No automated tests or test scripts are added; automated checks are the compile and the standard plugin check with no new failure (it already fails on rapidjson) — user override: "I'll manually test" (Q9, amends D9)
+- D18 The user does the manual checks on real hardware — user override: "I'll manually test with actual hardware" (Q10, amends D9)
 
 ## Frontier (asked, awaiting answer)
 
